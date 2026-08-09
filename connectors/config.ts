@@ -1,0 +1,107 @@
+/**
+ * Tunables. Everything here is data rather than a literal at a call site, so
+ * that changing ingest bounds or status heuristics is a config edit and not a
+ * code change (REQ-ING-06, 02-data-model.md §Application status derivation).
+ */
+
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+const num = (key: string, fallback: number): number => {
+  const raw = process.env[key];
+  if (!raw) return fallback;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+};
+
+export const config = {
+  /** Ingest bounds — REQ-ING-06. */
+  ingest: {
+    windowDays: num('INGEST_WINDOW_DAYS', 120),
+    maxThreads: num('INGEST_MAX_THREADS', 400),
+    maxFiles: num('INGEST_MAX_FILES', 500),
+  },
+
+  paths: {
+    brainRoot: process.env.BRAIN_ROOT ?? join(process.cwd(), 'brain'),
+    state: join(process.cwd(), 'connectors', 'state.json'),
+    googleTokens: process.env.GOOGLE_TOKEN_PATH ?? join(homedir(), '.personal-brain', 'google-tokens.json'),
+  },
+
+  /**
+   * Read-only scopes only — REQ-ING-01. Adding a write scope here should fail
+   * review; nothing in this codebase mutates Google state.
+   */
+  google: {
+    scopes: [
+      'https://www.googleapis.com/auth/gmail.readonly',
+      'https://www.googleapis.com/auth/drive.readonly',
+      'https://www.googleapis.com/auth/drive.metadata.readonly',
+    ],
+    oauthPort: num('OAUTH_LOOPBACK_PORT', 4571),
+  },
+
+  /**
+   * Automated senders. These are FLAGGED (`noise: true`), never dropped —
+   * "find the email from Stripe about the failed payment" is precisely a
+   * question about an automated sender (REQ-ING-08).
+   */
+  noiseSenders: [
+    'noreply',
+    'no-reply',
+    'donotreply',
+    'do-not-reply',
+    'notifications@',
+    'notification@',
+    'mailer-daemon',
+    'postmaster',
+    'bounce',
+    'calendar-notification',
+  ],
+
+  /** Domains that say nothing about employer, so `works_at` is not inferred. */
+  publicEmailDomains: [
+    'gmail.com',
+    'googlemail.com',
+    'outlook.com',
+    'hotmail.com',
+    'yahoo.com',
+    'icloud.com',
+    'me.com',
+    'proton.me',
+    'protonmail.com',
+    'aol.com',
+  ],
+
+  /**
+   * Application status heuristics, in evaluation order. First match wins and
+   * the matching thread becomes `status_evidence`. Terms are matched
+   * case-insensitively against subject + body.
+   */
+  statusRules: {
+    offer: ['offer letter', 'we are pleased to offer', 'offer of employment', 'extend an offer'],
+    rejected: [
+      'unfortunately',
+      'not moving forward',
+      'decided not to proceed',
+      'other candidates',
+      'will not be proceeding',
+      'regret to inform',
+    ],
+    interview: [
+      'schedule a call',
+      'interview',
+      'chat with the team',
+      'next round',
+      'onsite',
+      'availability for a call',
+    ],
+    takeHome: ['take-home', 'take home', 'assignment', 'coding challenge', 'exercise', 'tech task'],
+    applied: ['applied', 'application received', 'thanks for applying', 'your application'],
+  },
+
+  /** Evidence older than this makes an application `stale`. */
+  staleAfterDays: num('APPLICATION_STALE_DAYS', 45),
+} as const;
+
+export type Config = typeof config;
