@@ -14,7 +14,17 @@ import { systemBlocks } from './prompt';
 import { extractCitations, sourcesFromCitations, verifyCitations, type Citation } from './citations';
 import { capabilityParams, resolveProvider, type ProviderConfig } from './provider';
 
-const MAX_ITERATIONS = 12;
+const MAX_ITERATIONS = Number(process.env.AGENT_MAX_ITERATIONS ?? 12);
+
+/**
+ * Output cap per request.
+ *
+ * Configurable because gateways reserve credit against `max_tokens` up front,
+ * not against actual usage — OpenRouter rejects a 16k request with HTTP 402
+ * when the balance cannot cover 16k output tokens, even if the answer would
+ * have used 400. Lower it to run on a thin balance; raise it for long answers.
+ */
+const MAX_TOKENS = Number(process.env.AGENT_MAX_TOKENS ?? 8000);
 
 export interface AgentTurn {
   role: 'user' | 'assistant';
@@ -76,7 +86,7 @@ export async function runAgent(opts: RunOptions): Promise<AgentResult> {
 
   const runner = anthropic.beta.messages.toolRunner({
     model: provider.model,
-    max_tokens: 16000,
+    max_tokens: MAX_TOKENS,
     // Adaptive thinking lets a Tier-1 lookup stay cheap while a Tier-2 join
     // thinks as long as it needs — but only where the provider supports it.
     // Unsupported fields are omitted entirely rather than sent as null.

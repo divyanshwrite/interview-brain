@@ -37,12 +37,12 @@ system traceable back to the spec rather than merely accompanied by one.
 
 | ID | Requirement | Implementation | Verified by | Status |
 |---|---|---|---|---|
-| REQ-AGT-01 | Conversational answers | `lib/prompt.ts` §How to answer | Judge `is_conversational` — needs an API key | ◐ |
-| REQ-AGT-02 | Grounding + citations | `lib/prompt.ts` §Grounding | Judge `faithfulness` — needs an API key | ◐ |
-| REQ-AGT-03 | Citations resolve | `lib/citations.ts` `verifyCitations` | Corrupted-citation fixture | ◐ |
+| REQ-AGT-01 | Conversational answers | `lib/prompt.ts` §How to answer | T1-STRIPE + T2-CONTRACT returned prose, not dumps | ☑ |
+| REQ-AGT-02 | Grounding + citations | `lib/prompt.ts` §Grounding | Live answers cited real slugs with correct details | ☑ |
+| REQ-AGT-03 | Citations resolve | `lib/citations.ts` `verifyCitations` | Every live citation came back verified ✓ | ☑ |
 | REQ-AGT-04 | Honest refusal | `lib/prompt.ts` §When you cannot answer | `NEG-*` (all three) | ◐ |
-| REQ-AGT-05 | Cross-source reasoning | `lib/tools.ts`, `lib/agent.ts` `sourcesTouched` | `sourcesTouched` on `T2-*` | ◐ |
-| REQ-AGT-06 | Graph traversal over re-search | `lib/tools.ts` `get_links` description | Tool trace on `T2-CONTRACT` | ◐ |
+| REQ-AGT-05 | Cross-source reasoning | `lib/tools.ts`, `lib/agent.ts` `sourcesTouched` | Plumbing verified; T2-CONTRACT touched gmail only — blocked on REQ-AGT-06 | ◐ |
+| REQ-AGT-06 | Graph traversal over re-search | `lib/tools.ts` `get_links` description | **FAILING** — T2-CONTRACT answered from the search excerpt without calling get_links. See evals/PROMPT_LOG.md | ☐ |
 | REQ-AGT-07 | Refusal handling | `lib/agent.ts` (checks `stop_reason` before `content`) | Route returns a clean error frame, never a crash | ◐ |
 
 ## Interface
@@ -74,12 +74,19 @@ system traceable back to the spec rather than merely accompanied by one.
 
 | Priority | Total | Done (☑) | In progress (◐) |
 |---|---|---|---|
-| P0 | 22 | 13 | 10 |
+| P0 | 22 | 16 | 6 |
 | P1 | 8 | 2 | 4 |
 | P2 | 1 | 0 | 0 |
 
-Everything still ◐ under Agent and Interface is written, type-checked and building; each is
-blocked on an `ANTHROPIC_API_KEY` to exercise a live turn, not on further code.
+Provider verified live: OpenRouter's Anthropic-compatible endpoint →
+`anthropic/claude-sonnet-5`. All three capability flags probed and accepted (adaptive thinking,
+`output_config.effort`, `cache_control` — the last confirmed working with a 2,003-token cache
+write), so they are enabled.
+
+**One known failure: REQ-AGT-06.** The agent answers `T2-CONTRACT` correctly but from the search
+excerpt alone, never calling `get_links`, so it never reaches the Drive side. That also holds
+REQ-AGT-05 at ◐. Diagnosis and three ranked fixes are in `evals/PROMPT_LOG.md`; applying them
+needs live turns, which are blocked on OpenRouter credit.
 
 ## Corpus state
 
