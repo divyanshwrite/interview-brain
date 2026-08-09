@@ -13,6 +13,8 @@ brain/people/
 brain/companies/
 brain/applications/
 brain/inbox/
+# The corpus manifest holds full message bodies — never commit it.
+brain/.corpus.json
 connectors/state.json
 
 # Eval output
