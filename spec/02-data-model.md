@@ -246,6 +246,19 @@ Confirmed behaviours the data model depends on:
   (`--attached_file-> sources/drive/...`), confirming the edge model in §Edges is expressible.
 - `delete` is soft (72h `restore_page` window), so a bad ingest is recoverable.
 
+### 2026-08-09 — PGLite is single-writer: ingest and query cannot overlap
+
+Discovered by running both at once. `gbrain serve --http` takes an exclusive lock on the PGLite
+database, and any CLI command then fails with an explicit message naming the holding PID. So the
+write path (ingest, link) and the read path (the UI's MCP queries) are **mutually exclusive** on
+the default engine.
+
+This is a property of the embedded engine, not of the design — the write/read split in
+`03-agent-contract.md` still holds. `scripts/seed.sh` sequences around it: stop the server →
+ingest → link → restart. Migrating to Postgres + pgvector (which gbrain supports as a
+first-class engine) removes the constraint entirely, and is the same change needed to host the
+brain remotely.
+
 ### 2026-08-09 — Embeddings deferred
 
 No embedding provider key was available at build time, so the brain was initialized with
