@@ -19,6 +19,9 @@ import { slugs } from './render';
 export type MatchReason = 'exact_name_size' | 'md5';
 
 export interface AttachmentMatch {
+  /** Slug of the thread the attachment came from. Carried through so callers
+   *  never have to recover it by object identity. */
+  threadSlug: string;
   attachment: Attachment;
   file: DriveFile;
   reason: MatchReason;
@@ -60,7 +63,7 @@ export function matchAttachment(
     (f) => f.md5 && attachmentMd5(attachment) && f.md5 === attachmentMd5(attachment),
   );
   if (byMd5.length === 1) {
-    return { match: { attachment, file: byMd5[0], reason: 'md5' }, rejected: null };
+    return { match: { threadSlug, attachment, file: byMd5[0], reason: 'md5' }, rejected: null };
   }
   if (byMd5.length > 1) {
     return {
@@ -74,7 +77,7 @@ export function matchAttachment(
     (f) => normalizeFilename(f.name) === wantedName && f.size === attachment.size,
   );
   if (exact.length === 1) {
-    return { match: { attachment, file: exact[0], reason: 'exact_name_size' }, rejected: null };
+    return { match: { threadSlug, attachment, file: exact[0], reason: 'exact_name_size' }, rejected: null };
   }
   if (exact.length > 1) {
     return {

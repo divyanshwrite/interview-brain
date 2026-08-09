@@ -96,7 +96,20 @@ export const config = {
       'onsite',
       'availability for a call',
     ],
-    takeHome: ['take-home', 'take home', 'assignment', 'coding challenge', 'exercise', 'tech task'],
+    // Deliberately NOT bare 'assignment' or 'exercise'. Both are polysemous:
+    // "legal wants the IP assignment narrowed" in a contract thread matched
+    // the bare term and filed a consulting contract as a job-application
+    // submission. Phrases only.
+    takeHome: [
+      'take-home',
+      'take home',
+      'takehome',
+      'coding challenge',
+      'coding exercise',
+      'tech task',
+      'technical assignment',
+      'take-home assignment',
+    ],
     applied: ['applied', 'application received', 'thanks for applying', 'your application'],
   },
 

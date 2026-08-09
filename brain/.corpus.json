@@ -1,0 +1,553 @@
+{
+  "threads": [
+    {
+      "thread_id": "thr-contract-priya",
+      "subject": "Contract draft for the consulting engagement",
+      "participants": [
+        "me@example.com",
+        "priya@acme.com"
+      ],
+      "from_addresses": [
+        "me@example.com",
+        "priya@acme.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-129025400",
+          "from": "me@example.com",
+          "to": [
+            "priya@acme.com"
+          ],
+          "cc": [],
+          "date": "2026-07-09T10:30:00.000Z",
+          "body": "Hi Priya,\n\nAttaching the third draft of the consulting contract. I've folded in your notes on the payment schedule and the IP clause.\n\nLet me know if the termination terms look right to you.",
+          "attachments": [
+            {
+              "filename": "contract-draft-v3.pdf",
+              "size": 128401,
+              "mime": "application/pdf"
+            }
+          ]
+        },
+        {
+          "message_id": "msg-328496784",
+          "from": "priya@acme.com",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-07-11T10:30:00.000Z",
+          "body": "Thanks for sending this over. I've read through the draft.\n\nThe payment schedule works. One thing on the IP clause — legal wants the assignment to be narrower, scoped to work product only. Can you revise and resend?",
+          "attachments": []
+        },
+        {
+          "message_id": "msg-1746311880",
+          "from": "me@example.com",
+          "to": [
+            "priya@acme.com"
+          ],
+          "cc": [],
+          "date": "2026-07-12T10:30:00.000Z",
+          "body": "Understood, will narrow the IP assignment to work product and send v4 this week.",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX"
+      ],
+      "is_unread": false,
+      "noise": false,
+      "date_first": "2026-07-09T10:30:00.000Z",
+      "date_last": "2026-07-12T10:30:00.000Z",
+      "attachments": [
+        {
+          "filename": "contract-draft-v3.pdf",
+          "size": 128401,
+          "mime": "application/pdf"
+        }
+      ],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-contract-priya"
+    },
+    {
+      "thread_id": "thr-northwind",
+      "subject": "Northwind — Backend Engineer take-home",
+      "participants": [
+        "dan@northwind.io",
+        "me@example.com"
+      ],
+      "from_addresses": [
+        "dan@northwind.io",
+        "me@example.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-940045483",
+          "from": "dan@northwind.io",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-07-22T10:30:00.000Z",
+          "body": "Hi Divyansh,\n\nThanks for applying to the Backend Engineer role. The next step is a take-home assignment — details attached. Please send your submission within a week.",
+          "attachments": []
+        },
+        {
+          "message_id": "msg-101546925",
+          "from": "me@example.com",
+          "to": [
+            "dan@northwind.io"
+          ],
+          "cc": [],
+          "date": "2026-07-29T10:30:00.000Z",
+          "body": "Hi Dan,\n\nAttaching my completed take-home. The README covers setup and the design decisions.\n\nThanks for the opportunity.",
+          "attachments": [
+            {
+              "filename": "Northwind Take-Home - Divyansh.pdf",
+              "size": 240122,
+              "mime": "application/pdf"
+            }
+          ]
+        },
+        {
+          "message_id": "msg-1608238337",
+          "from": "dan@northwind.io",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-07-31T10:30:00.000Z",
+          "body": "Received, thank you. The team is reviewing this week and I'll come back to you with next steps.",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX"
+      ],
+      "is_unread": false,
+      "noise": false,
+      "date_first": "2026-07-22T10:30:00.000Z",
+      "date_last": "2026-07-31T10:30:00.000Z",
+      "attachments": [
+        {
+          "filename": "Northwind Take-Home - Divyansh.pdf",
+          "size": 240122,
+          "mime": "application/pdf"
+        }
+      ],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-northwind"
+    },
+    {
+      "thread_id": "thr-vertex",
+      "subject": "Your application to Vertex Labs",
+      "participants": [
+        "me@example.com",
+        "hiring@vertex-labs.com"
+      ],
+      "from_addresses": [
+        "me@example.com",
+        "hiring@vertex-labs.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-2069581243",
+          "from": "me@example.com",
+          "to": [
+            "hiring@vertex-labs.com"
+          ],
+          "cc": [],
+          "date": "2026-07-02T10:30:00.000Z",
+          "body": "Hello,\n\nI'd like to apply for the Platform Engineer role. My resume is attached.",
+          "attachments": [
+            {
+              "filename": "resume-divyansh-2026.pdf",
+              "size": 98211,
+              "mime": "application/pdf"
+            }
+          ]
+        },
+        {
+          "message_id": "msg-2002461638",
+          "from": "hiring@vertex-labs.com",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-07-16T10:30:00.000Z",
+          "body": "Thank you for your interest in Vertex Labs.\n\nUnfortunately we've decided not to proceed with your application at this time. We had a very strong field and went with other candidates whose experience was a closer match.\n\nWe'd welcome an application for future openings.",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX"
+      ],
+      "is_unread": false,
+      "noise": false,
+      "date_first": "2026-07-02T10:30:00.000Z",
+      "date_last": "2026-07-16T10:30:00.000Z",
+      "attachments": [
+        {
+          "filename": "resume-divyansh-2026.pdf",
+          "size": 98211,
+          "mime": "application/pdf"
+        }
+      ],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-vertex"
+    },
+    {
+      "thread_id": "thr-acme-role",
+      "subject": "Acme — Senior Engineer role, next steps",
+      "participants": [
+        "me@example.com",
+        "priya@acme.com"
+      ],
+      "from_addresses": [
+        "me@example.com",
+        "priya@acme.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-697612056",
+          "from": "me@example.com",
+          "to": [
+            "priya@acme.com"
+          ],
+          "cc": [],
+          "date": "2026-07-20T10:30:00.000Z",
+          "body": "Hi Priya,\n\nFollowing up on the Senior Engineer opening we discussed. Formally applying — happy to share more detail on the platform work.",
+          "attachments": []
+        },
+        {
+          "message_id": "msg-650634695",
+          "from": "priya@acme.com",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-08-03T10:30:00.000Z",
+          "body": "Great to hear from you. We'd like to schedule a call with the team — would you have availability for a call next week? An hour, mostly systems design.",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX"
+      ],
+      "is_unread": false,
+      "noise": false,
+      "date_first": "2026-07-20T10:30:00.000Z",
+      "date_last": "2026-08-03T10:30:00.000Z",
+      "attachments": [],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-acme-role"
+    },
+    {
+      "thread_id": "thr-stripe",
+      "subject": "Action required: your payment failed",
+      "participants": [
+        "noreply@stripe.com",
+        "me@example.com"
+      ],
+      "from_addresses": [
+        "noreply@stripe.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-1391668989",
+          "from": "noreply@stripe.com",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-08-05T10:30:00.000Z",
+          "body": "We were unable to process your payment of $49.00 for the Pro plan.\n\nReason: the card on file was declined (insufficient funds). We'll retry in 3 days. To avoid interruption, update your payment method.\n\nInvoice: INV-2026-0841",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "is_unread": true,
+      "noise": true,
+      "date_first": "2026-08-05T10:30:00.000Z",
+      "date_last": "2026-08-05T10:30:00.000Z",
+      "attachments": [],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-stripe"
+    },
+    {
+      "thread_id": "thr-unread-review",
+      "subject": "Design review notes — can you take a look?",
+      "participants": [
+        "priya@acme.com",
+        "me@example.com"
+      ],
+      "from_addresses": [
+        "priya@acme.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-1395726458",
+          "from": "priya@acme.com",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-08-07T10:30:00.000Z",
+          "body": "Left comments on the architecture doc. Main question is whether the ingest path should be synchronous. Can you take a look before Thursday?",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "is_unread": true,
+      "noise": false,
+      "date_first": "2026-08-07T10:30:00.000Z",
+      "date_last": "2026-08-07T10:30:00.000Z",
+      "attachments": [],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-unread-review"
+    },
+    {
+      "thread_id": "thr-github",
+      "subject": "[GitHub] Your weekly digest",
+      "participants": [
+        "notifications@github.com",
+        "me@example.com"
+      ],
+      "from_addresses": [
+        "notifications@github.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-1504475635",
+          "from": "notifications@github.com",
+          "to": [
+            "me@example.com"
+          ],
+          "cc": [],
+          "date": "2026-08-06T10:30:00.000Z",
+          "body": "Here's what happened in your repositories this week. 4 pull requests merged, 2 issues opened.",
+          "attachments": []
+        }
+      ],
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "is_unread": true,
+      "noise": true,
+      "date_first": "2026-08-06T10:30:00.000Z",
+      "date_last": "2026-08-06T10:30:00.000Z",
+      "attachments": [],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-github"
+    },
+    {
+      "thread_id": "thr-design-mock",
+      "subject": "Updated design mock",
+      "participants": [
+        "me@example.com",
+        "priya@acme.com"
+      ],
+      "from_addresses": [
+        "me@example.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-1597055372",
+          "from": "me@example.com",
+          "to": [
+            "priya@acme.com"
+          ],
+          "cc": [],
+          "date": "2026-07-21T10:30:00.000Z",
+          "body": "Here's the v2 mock with the revised nav.",
+          "attachments": [
+            {
+              "filename": "design-mock-v2.png",
+              "size": 77400,
+              "mime": "image/png"
+            }
+          ]
+        }
+      ],
+      "labels": [
+        "INBOX"
+      ],
+      "is_unread": false,
+      "noise": false,
+      "date_first": "2026-07-21T10:30:00.000Z",
+      "date_last": "2026-07-21T10:30:00.000Z",
+      "attachments": [
+        {
+          "filename": "design-mock-v2.png",
+          "size": 77400,
+          "mime": "image/png"
+        }
+      ],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-design-mock"
+    },
+    {
+      "thread_id": "thr-proposal",
+      "subject": "Proposal draft",
+      "participants": [
+        "me@example.com",
+        "dan@northwind.io"
+      ],
+      "from_addresses": [
+        "me@example.com"
+      ],
+      "messages": [
+        {
+          "message_id": "msg-1628702386",
+          "from": "me@example.com",
+          "to": [
+            "dan@northwind.io"
+          ],
+          "cc": [],
+          "date": "2026-07-24T10:30:00.000Z",
+          "body": "Sending the first cut of the proposal for review.",
+          "attachments": [
+            {
+              "filename": "proposal-v1.pdf",
+              "size": 52300,
+              "mime": "application/pdf"
+            }
+          ]
+        }
+      ],
+      "labels": [
+        "INBOX"
+      ],
+      "is_unread": false,
+      "noise": false,
+      "date_first": "2026-07-24T10:30:00.000Z",
+      "date_last": "2026-07-24T10:30:00.000Z",
+      "attachments": [
+        {
+          "filename": "proposal-v1.pdf",
+          "size": 52300,
+          "mime": "application/pdf"
+        }
+      ],
+      "permalink": "https://mail.google.com/mail/u/0/#all/thr-proposal"
+    }
+  ],
+  "files": [
+    {
+      "file_id": "drv-contract-v3",
+      "name": "contract-draft-v3.pdf",
+      "mime": "application/pdf",
+      "size": 128401,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [
+        "priya@acme.com"
+      ],
+      "created_at": "2026-07-08T10:30:00.000Z",
+      "modified_at": "2026-07-09T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-contract-v3/view"
+    },
+    {
+      "file_id": "drv-northwind-takehome",
+      "name": "Northwind Take-Home - Divyansh.pdf",
+      "mime": "application/pdf",
+      "size": 240122,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [],
+      "created_at": "2026-07-28T10:30:00.000Z",
+      "modified_at": "2026-07-29T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-northwind-takehome/view"
+    },
+    {
+      "file_id": "drv-resume",
+      "name": "resume-divyansh-2026.pdf",
+      "mime": "application/pdf",
+      "size": 98211,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [
+        "priya@acme.com",
+        "dan@northwind.io"
+      ],
+      "created_at": "2026-06-25T10:30:00.000Z",
+      "modified_at": "2026-07-10T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-resume/view"
+    },
+    {
+      "file_id": "drv-q3-notes",
+      "name": "Q3 planning notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size": 45120,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [],
+      "created_at": "2026-07-15T10:30:00.000Z",
+      "modified_at": "2026-07-20T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-q3-notes/view"
+    },
+    {
+      "file_id": "drv-budget",
+      "name": "budget-2026.xlsx",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 61233,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [],
+      "created_at": "2026-06-10T10:30:00.000Z",
+      "modified_at": "2026-07-22T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-budget/view"
+    },
+    {
+      "file_id": "drv-mock-a",
+      "name": "design-mock-v2.png",
+      "mime": "image/png",
+      "size": 77400,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [],
+      "created_at": "2026-07-18T10:30:00.000Z",
+      "modified_at": "2026-06-30T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-mock-a/view"
+    },
+    {
+      "file_id": "drv-mock-b",
+      "name": "design-mock-v2.png",
+      "mime": "image/png",
+      "size": 77400,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [],
+      "created_at": "2026-07-19T10:30:00.000Z",
+      "modified_at": "2026-06-30T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-mock-b/view"
+    },
+    {
+      "file_id": "drv-proposal",
+      "name": "proposal-v1.pdf",
+      "mime": "application/pdf",
+      "size": 71000,
+      "md5": null,
+      "owners": [
+        "me@example.com"
+      ],
+      "shared_with": [],
+      "created_at": "2026-07-25T10:30:00.000Z",
+      "modified_at": "2026-06-30T10:30:00.000Z",
+      "web_view_link": "https://drive.google.com/file/d/drv-proposal/view"
+    }
+  ]
+}
