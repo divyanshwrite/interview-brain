@@ -2,6 +2,19 @@
 
 Implements `REQ-AGT-01..07`, `REQ-OPS-02`.
 
+## Provider
+
+The agent speaks the Anthropic Messages API. That is served either by Anthropic
+directly or by OpenRouter's Anthropic-compatible endpoint (`https://openrouter.ai/api`),
+which accepts the same wire format and passes thinking blocks, native tool use and streaming
+through. `lib/provider.ts` resolves which from the environment; the agent loop is identical
+either way.
+
+Because the OpenRouter path is a compatibility layer rather than Anthropic itself, three
+parameters are **capability-gated** and default off there: adaptive thinking,
+`output_config.effort`, and `cache_control`. An unsupported field is a 400, not a graceful
+ignore, so they are opted into once a live turn proves they are accepted rather than assumed.
+
 ## Model and loop
 
 - **Model:** `claude-opus-5`

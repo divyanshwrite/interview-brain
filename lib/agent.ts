@@ -12,8 +12,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import { buildTools, ToolTracer, type ToolCallRecord } from './tools';
 import { systemBlocks } from './prompt';
 import { extractCitations, sourcesFromCitations, verifyCitations, type Citation } from './citations';
+import { capabilityParams, resolveProvider, type ProviderConfig } from './provider';
 
-export const MODEL = 'claude-opus-5';
 const MAX_ITERATIONS = 12;
 
 export interface AgentTurn {
@@ -41,21 +41,27 @@ export interface RunOptions {
   signal?: AbortSignal;
 }
 
-let client: Anthropic | null = null;
+let cached: { client: Anthropic; provider: ProviderConfig } | null = null;
 
-function getClient(): Anthropic {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error(
-      'ANTHROPIC_API_KEY is not set. Add it to .env (see .env.example) and restart.',
-    );
-  }
-  // Zero-arg construction also picks up an `ant auth login` profile.
-  client ??= new Anthropic();
-  return client;
+function getClient(): { client: Anthropic; provider: ProviderConfig } {
+  // resolveProvider throws with setup instructions when nothing is configured.
+  const provider = resolveProvider();
+
+  // Rebuild if the resolved provider changed (dev-mode env edits).
+  if (cached && cached.provider.label === provider.label) return cached;
+
+  cached = {
+    provider,
+    client: new Anthropic({
+      apiKey: provider.apiKey,
+      ...(provider.baseURL ? { baseURL: provider.baseURL } : {}),
+    }),
+  };
+  return cached;
 }
 
 export async function runAgent(opts: RunOptions): Promise<AgentResult> {
-  const anthropic = getClient();
+  const { client: anthropic, provider } = getClient();
   const tracer = new ToolTracer();
   const tools = buildTools(tracer);
 
@@ -69,13 +75,13 @@ export async function runAgent(opts: RunOptions): Promise<AgentResult> {
   };
 
   const runner = anthropic.beta.messages.toolRunner({
-    model: MODEL,
+    model: provider.model,
     max_tokens: 16000,
-    // Adaptive lets a Tier-1 lookup stay cheap while a Tier-2 join thinks
-    // as long as it needs.
-    thinking: { type: 'adaptive' },
-    output_config: { effort: 'high' },
-    system: systemBlocks(opts.now ?? new Date()),
+    // Adaptive thinking lets a Tier-1 lookup stay cheap while a Tier-2 join
+    // thinks as long as it needs — but only where the provider supports it.
+    // Unsupported fields are omitted entirely rather than sent as null.
+    ...capabilityParams(provider),
+    system: systemBlocks(opts.now ?? new Date(), provider.capabilities.promptCaching),
     tools,
     messages: opts.messages.map((m) => ({ role: m.role, content: m.content })),
     max_iterations: MAX_ITERATIONS,

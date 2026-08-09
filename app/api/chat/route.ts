@@ -8,6 +8,7 @@
 
 import { runAgent, type AgentTurn } from '@/lib/agent';
 import { health } from '@/lib/mcp';
+import { providerConfigured, resolveProvider } from '@/lib/provider';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -95,12 +96,22 @@ export async function POST(req: Request): Promise<Response> {
 /** Health probe for the UI banner. */
 export async function GET(): Promise<Response> {
   const brain = await health();
+
+  let model = 'not configured';
+  try {
+    model = resolveProvider().label;
+  } catch {
+    /* leave as not configured — the UI renders setup guidance */
+  }
+
+  const ready = brain.ok && providerConfigured();
   return Response.json(
     {
       brain: brain.ok ? 'ok' : 'unreachable',
       detail: brain.detail,
-      anthropicKey: process.env.ANTHROPIC_API_KEY ? 'set' : 'missing',
+      model,
+      modelConfigured: providerConfigured(),
     },
-    { status: brain.ok ? 200 : 503 },
+    { status: ready ? 200 : 503 },
   );
 }

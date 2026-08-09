@@ -62,13 +62,20 @@ export function dateContext(now = new Date()): string {
   return `Today is ${readable} (${iso}). Resolve relative dates such as "this week", "last month" or "next Tuesday" against that.`;
 }
 
-/** System blocks in render order: cached prefix, then volatile date. */
-export function systemBlocks(now = new Date()) {
+/**
+ * System blocks in render order: stable prefix, then the volatile date.
+ *
+ * `caching` is provider-gated — an OpenRouter-style compatibility endpoint may
+ * not accept `cache_control`, and an unknown field is a 400 rather than a
+ * graceful ignore. The block order is identical either way, so turning caching
+ * on later changes cost, not behaviour.
+ */
+export function systemBlocks(now = new Date(), caching = true) {
   return [
     {
       type: 'text' as const,
       text: STABLE_SYSTEM,
-      cache_control: { type: 'ephemeral' as const },
+      ...(caching ? { cache_control: { type: 'ephemeral' as const } } : {}),
     },
     { type: 'text' as const, text: dateContext(now) },
   ];

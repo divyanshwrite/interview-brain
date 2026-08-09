@@ -25,7 +25,7 @@ export default function Page() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState<{ brain: string; detail: string; anthropicKey: string } | null>(
+  const [status, setStatus] = useState<{ brain: string; detail: string; model: string; modelConfigured: boolean } | null>(
     null,
   );
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export default function Page() {
     fetch('/api/chat')
       .then((r) => r.json())
       .then(setStatus)
-      .catch(() => setStatus({ brain: 'unreachable', detail: 'API route unreachable', anthropicKey: 'unknown' }));
+      .catch(() => setStatus({ brain: 'unreachable', detail: 'API route unreachable', model: 'unknown', modelConfigured: false }));
   }, []);
 
   useEffect(() => {
@@ -130,7 +130,7 @@ export default function Page() {
     [busy, messages],
   );
 
-  const unhealthy = status && (status.brain !== 'ok' || status.anthropicKey !== 'set');
+  const unhealthy = status && (status.brain !== 'ok' || !status.modelConfigured);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6">
@@ -145,8 +145,8 @@ export default function Page() {
         <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
           <p className="font-medium">Not ready</p>
           {status?.brain !== 'ok' && <p className="mt-1 whitespace-pre-wrap">{status?.detail}</p>}
-          {status?.anthropicKey !== 'set' && (
-            <p className="mt-1">ANTHROPIC_API_KEY is not set — add it to .env and restart.</p>
+          {!status?.modelConfigured && (
+            <p className="mt-1">No model provider configured — set OPENROUTER_API_KEY or ANTHROPIC_API_KEY in .env and restart.</p>
           )}
         </div>
       )}

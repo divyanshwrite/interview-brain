@@ -40,12 +40,18 @@ else
 fi
 
 # --- 3. embeddings, if a provider is configured -----------------------------
-if [ -n "${ZEROENTROPY_API_KEY:-}" ] || [ -n "${OPENAI_API_KEY:-}" ]; then
+# Any of these keys enables vector search. OpenRouter is the common case here:
+# one key serves both the agent and gbrain's embeddings.
+if [ -n "${OPENROUTER_API_KEY:-}" ] || [ -n "${ZEROENTROPY_API_KEY:-}" ] || \
+   [ -n "${OPENAI_API_KEY:-}" ] || [ -n "${VOYAGE_API_KEY:-}" ]; then
   log "Embedding new chunks ..."
   gbrain embed --stale || echo "  (embedding failed — retrieval falls back to keyword search)"
 else
   log "No embedding provider configured — retrieval will use BM25 keyword search."
-  echo "  Set ZEROENTROPY_API_KEY or OPENAI_API_KEY and re-run to enable vector search."
+  echo "  That works, but it matches literal words only. To enable vector search:"
+  echo "    gbrain config set embedding_model openrouter:openai/text-embedding-3-small"
+  echo "    gbrain config set embedding_dimensions 1536"
+  echo "    gbrain reindex && ./scripts/seed.sh ${MODE}"
 fi
 
 # --- 4. health --------------------------------------------------------------
