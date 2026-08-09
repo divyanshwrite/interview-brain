@@ -218,4 +218,41 @@ and `think` (see `03-agent-contract.md`).
 
 ## Amendments
 
-_None yet._
+### 2026-08-09 — Verified gbrain CLI surface
+
+The spec was written against gbrain's operation names (`put_page`, `add_link`, …). The CLI
+exposes those operations under shorter command names. Verified against gbrain 0.42.75.0 by
+round-tripping a page through capture → search → link → traverse → read:
+
+| Operation (spec / MCP) | CLI command |
+|---|---|
+| `put_page` | `gbrain capture --file <path> --slug <slug> --type <type>` |
+| `get_page` | `gbrain get <slug>` |
+| `list_pages` | `gbrain list [--type T] [--slug-prefix S]` |
+| `add_link` | `gbrain link <from> <to> --link-type <T>` |
+| `get_backlinks` | `gbrain backlinks <slug>` |
+| `traverse_graph` | `gbrain graph-query <slug> [--type T]` / `gbrain graph <slug> --depth N` |
+| `get_timeline` | `gbrain timeline <slug>` |
+| `add_timeline_entry` | `gbrain timeline-add <slug> <date> <text>` |
+| `add_tag` | `gbrain tag <slug> <tag>` |
+
+Confirmed behaviours the data model depends on:
+
+- YAML frontmatter written via `capture` is preserved verbatim and readable via `get`, so
+  frontmatter is a reliable filter surface (`is_unread`, `noise`).
+- `capture` is content-addressed — identical content yields the same `content_hash` — which
+  gives `REQ-ING-07` (idempotent re-runs) for free rather than needing our own dedup.
+- `--link-type` produces typed edges that `graph-query` renders directionally
+  (`--attached_file-> sources/drive/...`), confirming the edge model in §Edges is expressible.
+- `delete` is soft (72h `restore_page` window), so a bad ingest is recoverable.
+
+### 2026-08-09 — Embeddings deferred
+
+No embedding provider key was available at build time, so the brain was initialized with
+`--no-embedding`. Retrieval currently runs on BM25 keyword search alone; hybrid vector search
+activates once a key is set and `gbrain embed --stale` is run. This changes retrieval quality,
+not the data model or any interface.
+
+Note for setup: gbrain's own doctor warns that `gbrain config set` writes the DB plane, which the
+embed pipeline ignores. The key must be exported as an environment variable or written into
+`~/.gbrain/config.json`.

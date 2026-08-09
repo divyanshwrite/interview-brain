@@ -1,0 +1,28 @@
+# Secrets — REQ-OPS-03
+.env
+.env.local
+.env*.local
+*.pem
+google-credentials.json
+google-tokens.json
+
+# Ingested personal data. The brain skeleton (RESOLVER.md, .gitkeep) is tracked;
+# generated source pages are not — they contain real email and file content.
+brain/sources/
+brain/people/
+brain/companies/
+brain/applications/
+brain/inbox/
+connectors/state.json
+
+# Eval output
+evals/results/
+
+# Node / Next
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
