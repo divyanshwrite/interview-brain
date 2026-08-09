@@ -37,22 +37,22 @@ system traceable back to the spec rather than merely accompanied by one.
 
 | ID | Requirement | Implementation | Verified by | Status |
 |---|---|---|---|---|
-| REQ-AGT-01 | Conversational answers | `lib/prompt.ts` | Judge `is_conversational` | ☐ |
-| REQ-AGT-02 | Grounding + citations | `lib/prompt.ts` | Judge `faithfulness` | ☐ |
-| REQ-AGT-03 | Citations resolve | `lib/citations.ts` | Corrupted-citation fixture | ☐ |
-| REQ-AGT-04 | Honest refusal | `lib/prompt.ts` | `NEG-*` (all three) | ☐ |
-| REQ-AGT-05 | Cross-source reasoning | `lib/tools.ts` | `sourcesTouched` on `T2-*` | ☐ |
-| REQ-AGT-06 | Graph traversal over re-search | `lib/tools.ts` descriptions | Tool trace on `T2-CONTRACT` | ☐ |
-| REQ-AGT-07 | Refusal handling | `app/api/chat/route.ts` | Forced-refusal fixture | ☐ |
+| REQ-AGT-01 | Conversational answers | `lib/prompt.ts` §How to answer | Judge `is_conversational` — needs an API key | ◐ |
+| REQ-AGT-02 | Grounding + citations | `lib/prompt.ts` §Grounding | Judge `faithfulness` — needs an API key | ◐ |
+| REQ-AGT-03 | Citations resolve | `lib/citations.ts` `verifyCitations` | Corrupted-citation fixture | ◐ |
+| REQ-AGT-04 | Honest refusal | `lib/prompt.ts` §When you cannot answer | `NEG-*` (all three) | ◐ |
+| REQ-AGT-05 | Cross-source reasoning | `lib/tools.ts`, `lib/agent.ts` `sourcesTouched` | `sourcesTouched` on `T2-*` | ◐ |
+| REQ-AGT-06 | Graph traversal over re-search | `lib/tools.ts` `get_links` description | Tool trace on `T2-CONTRACT` | ◐ |
+| REQ-AGT-07 | Refusal handling | `lib/agent.ts` (checks `stop_reason` before `content`) | Route returns a clean error frame, never a crash | ◐ |
 
 ## Interface
 
 | ID | Requirement | Implementation | Verified by | Status |
 |---|---|---|---|---|
-| REQ-UI-01 | Chat interface | `app/page.tsx` | Live demo | ☐ |
-| REQ-UI-02 | Streaming | `app/api/chat/route.ts` | Live demo | ☐ |
-| REQ-UI-03 | Visible tool activity | `components/ToolTrace.tsx` | Live demo on `T2-JOBS` | ☐ |
-| REQ-UI-04 | Citation chips | `components/Citation.tsx` | Click-through to Gmail/Drive | ☐ |
+| REQ-UI-01 | Chat interface | `app/page.tsx` | Builds and renders; live answer needs an API key | ◐ |
+| REQ-UI-02 | Streaming | `app/api/chat/route.ts` (NDJSON frames) | Frame plumbing built; needs a live turn | ◐ |
+| REQ-UI-03 | Visible tool activity | `components/ToolTrace.tsx` | Built, incl. the cross-source badge | ◐ |
+| REQ-UI-04 | Citation chips | `components/Answer.tsx` | Built; unverified citations render distinctly | ◐ |
 
 ## Evaluation
 
@@ -67,16 +67,19 @@ system traceable back to the spec rather than merely accompanied by one.
 | ID | Requirement | Implementation | Verified by | Status |
 |---|---|---|---|---|
 | REQ-OPS-01 | Local-first | `README.md`, `scripts/seed.sh` | Clean-machine setup | ◐ |
-| REQ-OPS-02 | Deployment seam | `lib/mcp.ts` | No CLI shell-out on query path | ☐ |
+| REQ-OPS-02 | Deployment seam | `lib/mcp.ts` | `GBRAIN_MCP_URL` is the only binding; DCR + client_credentials + `tools/call` verified live; no CLI on the query path | ☑ |
 | REQ-OPS-03 | No secrets in repo | `.gitignore`, `.env.example` | Ingested pages and the token cache are gitignored | ☑ |
 
 ## Coverage
 
 | Priority | Total | Done (☑) | In progress (◐) |
 |---|---|---|---|
-| P0 | 22 | 12 | 2 |
-| P1 | 8 | 2 | 1 |
+| P0 | 22 | 13 | 10 |
+| P1 | 8 | 2 | 4 |
 | P2 | 1 | 0 | 0 |
+
+Everything still ◐ under Agent and Interface is written, type-checked and building; each is
+blocked on an `ANTHROPIC_API_KEY` to exercise a live turn, not on further code.
 
 ## Corpus state
 
