@@ -17,8 +17,24 @@ const num = (key: string, fallback: number): number => {
 export const config = {
   /** Ingest bounds — REQ-ING-06. */
   ingest: {
+    /** Gmail lookback. Email is recency-biased, so a window is the right bound. */
     windowDays: num('INGEST_WINDOW_DAYS', 120),
     maxThreads: num('INGEST_MAX_THREADS', 400),
+
+    /**
+     * Drive is bounded by COUNT, not by date — `driveWindowDays: 0` means no
+     * date filter, newest first, capped at `maxFiles`.
+     *
+     * Date-bounding Drive actively breaks the cross-source join: an email sent
+     * last week routinely attaches a file created two years ago, and excluding
+     * that file turns a resolvable `attached_file` edge into a missing one.
+     * Found the hard way — a 120-day window returned 0 of this account's
+     * Drive files because the newest was 5 months old.
+     *
+     * Set INGEST_DRIVE_WINDOW_DAYS to re-impose a window if a huge Drive makes
+     * the count cap bite in the wrong place.
+     */
+    driveWindowDays: num('INGEST_DRIVE_WINDOW_DAYS', 0),
     maxFiles: num('INGEST_MAX_FILES', 500),
   },
 
@@ -111,6 +127,64 @@ export const config = {
       'take-home assignment',
     ],
     applied: ['applied', 'application received', 'thanks for applying', 'your application'],
+  },
+
+  /**
+   * Gate deciding whether a thread belongs to a job application at all.
+   * Separate from `statusRules`, which only runs on threads that already
+   * passed this gate and can therefore afford to be looser.
+   *
+   * Two tiers, because one flat keyword list fails in both directions on real
+   * mail. Measured on a 117-thread inbox:
+   *   - flat list           -> chess.com, a vendor newsletter and an Anthropic
+   *                            PRIVACY POLICY update all became "applications"
+   *                            (the last one on the bare word "interview")
+   *   - flat list + outbound -> zero applications, because a web-form
+   *                            application produces an inbound-only thread
+   *
+   * So: `strong` phrases are unambiguous enough to stand alone, and `weak`
+   * words only count when the user actually wrote back.
+   */
+  hiringGate: {
+    strong: [
+      'thanks for applying',
+      'thank you for applying',
+      'application received',
+      'we received your application',
+      'your application for',
+      'your application to',
+      'take-home',
+      'take home assignment',
+      'coding challenge',
+      'technical assignment',
+      'offer letter',
+      'we are pleased to offer',
+      'extend an offer',
+      'phone screen',
+      'technical interview',
+      'schedule an interview',
+      'interview invitation',
+      'regret to inform',
+      'not moving forward',
+      'decided not to proceed',
+      'will not be proceeding',
+      'hiring team',
+      'recruiting team',
+    ],
+    weak: [
+      'interview',
+      'applied',
+      'application',
+      'candidate',
+      'recruiter',
+      'hiring',
+      'schedule a call',
+      'availability for a call',
+      'next round',
+      'onsite',
+      'the role',
+      'this role',
+    ],
   },
 
   /** Evidence older than this makes an application `stale`. */

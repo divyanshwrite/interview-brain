@@ -259,6 +259,32 @@ ingest → link → restart. Migrating to Postgres + pgvector (which gbrain supp
 first-class engine) removes the constraint entirely, and is the same change needed to host the
 brain remotely.
 
+### 2026-08-12 — What real data changed
+
+First run against a live account (117 Gmail threads, 17 Drive files) invalidated three
+assumptions the fixture corpus was too clean to test.
+
+**Drive must be count-bounded, not date-bounded.** The original 120-day window returned **0 of 17**
+files, because the newest was five months old. Worse than a missed file: date-bounding Drive
+actively breaks the cross-source join, since an email sent last week routinely attaches a file
+created years ago. Email is recency-biased and Drive files are durable artefacts — one shared
+window was the wrong model. Drive is now bounded by count (newest first, `maxFiles`), with
+`INGEST_DRIVE_WINDOW_DAYS` available to re-impose a window on a very large Drive.
+
+**The application gate needs two tiers.** A flat keyword list promoted chess.com, a vendor
+newsletter and an Anthropic *privacy policy update* to "job application" — the last on the bare
+word "interview". Requiring an outbound reply instead removed all four, but also removes genuine
+web-form applications, where the company writes and you never reply. The gate is now: an
+unambiguous phrase (`thanks for applying`, `take-home`, `regret to inform`) stands alone; a
+generic word (`interview`, `role`, `applied`) counts only when the user actually wrote back.
+Fixtures are unaffected — still 3 applications with correct statuses.
+
+**Derived pages are not garbage-collected.** The linker is convergent for a fixed input
+(REQ-LNK-06), but tightening a heuristic leaves previously-derived pages behind: the four
+false-positive applications had to be deleted by hand. A re-derivation pass that removes
+`people/` and `applications/` pages no longer produced by the current rules is not implemented.
+Acceptable at this scale, and worth doing before this runs unattended.
+
 ### 2026-08-09 — Embeddings deferred
 
 No embedding provider key was available at build time, so the brain was initialized with

@@ -78,7 +78,11 @@ async function collect(flags: Flags): Promise<{ threads: EmailThread[]; files: D
       `${driveStats.skippedByBound} beyond bound (of ${driveStats.considered} considered)`,
   );
 
-  await saveState(state);
+  // A dry run must not advance the cursor. Persisting it would make the next
+  // real run report "0 new, N unchanged" and write nothing — the dry run would
+  // silently consume the very work it was previewing.
+  if (!flags.dryRun) await saveState(state);
+
   return { threads, files };
 }
 

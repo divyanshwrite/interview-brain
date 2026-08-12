@@ -13,7 +13,7 @@ import type { OAuth2Client } from 'google-auth-library';
 import { config } from './config';
 import type { DriveFile } from './types';
 import { normalizeEmail, uniq } from './normalize';
-import { fileUnchanged, type IngestState, windowStart } from './state';
+import { fileUnchanged, type IngestState } from './state';
 
 export interface DriveCollectionStats {
   considered: number;
@@ -27,11 +27,10 @@ export interface DriveCollectionStats {
  * response size, and `permissions` in particular is expensive to include for
  * files that do not need it.
  */
-const FIELDS = [
-  'nextPageToken',
-  'files(id,name,mimeType,size,md5Checksum,createdTime,modifiedTime,webViewLink,',
-  'owners(emailAddress),permissions(emailAddress,type,role))',
-].join('');
+const FIELDS =
+  'nextPageToken,' +
+  'files(id,name,mimeType,size,md5Checksum,createdTime,modifiedTime,webViewLink,' +
+  'owners(emailAddress),permissions(emailAddress,type,role))';
 
 function toDriveFile(raw: drive_v3.Schema$File): DriveFile | null {
   if (!raw.id || !raw.name) return null;
@@ -77,14 +76,20 @@ export async function collectFiles(
     skippedUnchanged: 0,
   };
 
-  const since = windowStart().toISOString();
   // Exclude folders: they are containers, not documents, and would dilute
   // search results with pages that can never answer a question.
-  const query = [
-    'trashed = false',
-    "mimeType != 'application/vnd.google-apps.folder'",
-    `modifiedTime > '${since}'`,
-  ].join(' and ');
+  const clauses = ['trashed = false', "mimeType != 'application/vnd.google-apps.folder'"];
+
+  // Date-bound only if explicitly configured. Default is count-bounded, newest
+  // first — see config.ingest.driveWindowDays for why.
+  if (config.ingest.driveWindowDays > 0) {
+    const since = new Date(
+      Date.now() - config.ingest.driveWindowDays * 24 * 60 * 60 * 1000,
+    ).toISOString();
+    clauses.push(`modifiedTime > '${since}'`);
+  }
+
+  const query = clauses.join(' and ');
 
   const files: DriveFile[] = [];
   let pageToken: string | undefined;

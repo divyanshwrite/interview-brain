@@ -221,16 +221,33 @@ function deriveApplications(
   const rules = config.statusRules;
   const applications: Application[] = [];
 
-  /** Does this single thread read like part of a hiring process? */
+  /**
+   * Does this single thread read like part of a hiring process?
+   *
+   * Two conditions, both required.
+   *
+   * The keyword gate alone is far too loose on real mail: on a 117-thread
+   * inbox it promoted chess.com and a vendor newsletter to "job application",
+   * because words like "interview" and "your application" turn up constantly
+   * in marketing copy. The fixture corpus was too clean to show this.
+   *
+   * The second condition is the discriminating one: you do not have a job
+   * application at a company you have never written to. A marketing blast is
+   * inbound-only, so requiring at least one OUTBOUND message removes that
+   * whole class without touching genuine applications — which always contain
+   * at least the message where you applied.
+   */
   const isHiringThread = (t: EmailThread): boolean => {
     const text = `${t.subject} ${t.messages.map((m) => m.body).join(' ')}`.toLowerCase();
-    return (
-      includesAny(text, rules.applied) ||
-      includesAny(text, rules.takeHome) ||
-      includesAny(text, rules.interview) ||
-      includesAny(text, rules.offer) ||
-      includesAny(text, rules.rejected)
-    );
+    const gate = config.hiringGate;
+
+    // An unambiguous phrase is sufficient on its own. This is what keeps
+    // web-form applications — where the company writes and you never reply.
+    if (includesAny(text, gate.strong)) return true;
+
+    // A generic word only counts if the user actually wrote to them. Rules out
+    // marketing and legal notices that merely contain "interview" or "role".
+    return includesAny(text, gate.weak) && t.messages.some((m) => owners.has(m.from));
   };
 
   for (const [domain, allCompanyThreads] of byCompany) {
@@ -349,6 +366,48 @@ export async function runLinker(
   }
 
   return { people: people.length, applications: applications.length, edges: counts, rejected };
+}
+
+/**
+ * Standalone entry point: re-run the linker against the corpus ingest already
+ * persisted, without re-fetching from Google.
+ *
+ *   bun run link             re-derive people/applications and edges
+ *   bun run link --dry-run   report only
+ *
+ * This is the tight loop for tuning join and status heuristics — re-collecting
+ * 117 threads to re-test a keyword rule wastes minutes per iteration.
+ */
+if (import.meta.main) {
+  const { readFile } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+
+  const corpusPath = join(config.paths.brainRoot, '.corpus.json');
+  let corpus: { threads: EmailThread[]; files: DriveFile[] };
+  try {
+    corpus = JSON.parse(await readFile(corpusPath, 'utf8'));
+  } catch {
+    console.error(`No corpus at ${corpusPath}. Run \`bun run ingest\` first.`);
+    process.exit(1);
+  }
+
+  const dryRun = process.argv.includes('--dry-run');
+  const report = await runLinker(corpus.threads, corpus.files, { dryRun });
+
+  console.log(`${report.people} people, ${report.applications} applications`);
+  console.log(
+    'edges: ' +
+      (Object.entries(report.edges)
+        .map(([t, n]) => `${t}=${n}`)
+        .join(', ') || 'none'),
+  );
+  if (report.rejected.length) {
+    console.log(`\n${report.rejected.length} join(s) refused:`);
+    for (const r of report.rejected) {
+      console.log(`  [${r.reason}] ${r.attachment} in ${r.thread_slug} — ${r.detail}`);
+    }
+  }
+  if (dryRun) console.log('\n--dry-run: nothing written.');
 }
 
 function dedupeEdges(edges: readonly Edge[]): Edge[] {
